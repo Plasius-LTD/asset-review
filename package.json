@@ -97,7 +97,7 @@
     "minimatch": "^11.0.9"
   },
   "dependencies": {
-    "@plasius/ai-governance": "0.1.12",
-    "@plasius/asset-contracts": "0.8.4"
+    "@plasius/ai-governance": "0.1.13",
+    "@plasius/asset-contracts": "0.8.5"
   }
 }
