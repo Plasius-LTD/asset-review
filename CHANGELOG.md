@@ -6,7 +6,10 @@
   - (placeholder)
 
 - **Changed**
-  - (placeholder)
+  - Breaking input change for the next pre-1.0 minor release (#48).
+    Standard review captures now use `@plasius/asset-contracts@0.9.0` and
+    throw `RangeError` for invalid dimensions. Supply positive safe integers
+    in pixels or omit either argument to use its default.
 
 - **Fixed**
   - (placeholder)

@@ -20,6 +20,21 @@ npm install @plasius/asset-review
 
 This package is part of the unified AI asset pipeline package family. It is scaffolded from the standard `@plasius/*` package template and owns the asset review boundary described in the Plasius asset pipeline design.
 
+## Standard review captures
+
+`createStandardReviewCaptureRequests(width, height)` uses the standard
+screenshot plan from `@plasius/asset-contracts@0.9.0`. It returns 12 frozen
+requests in a frozen array, in `REVIEW_CAPTURE_KINDS` order. Each camera
+preset matches its capture kind. The wireframe and normal debug requests
+also set `debugView` to their kind.
+
+When migrating from 0.3.4, supply positive safe integers for pixel counts.
+The next pre-1.0 minor release throws `RangeError` before creating any
+requests if either count is invalid. Convert fractional layout measurements
+to whole pixels first. Omitted or `undefined` arguments default independently
+to 1600 pixels wide and 1000 pixels high. For example,
+`createStandardReviewCaptureRequests(undefined, 720)` uses 1600 × 720.
+
 ## Feature Flag
 
 - `asset.pipeline.unified-ai-assets.enabled`
@@ -65,8 +80,8 @@ try {
 `ReviewReportInput`, `NormalizedReviewReport`, `ReviewSource`, and
 `ReviewCaptureEvidence` are exported. The output extends the canonical
 `AssetReviewReport`; identifiers, immutable version validation, severity taxonomy
-and capture kinds reuse published `@plasius/asset-contracts@0.4.6`. Existing
-capture-planning and typed severity-summary APIs retain their behavior. Use
+and capture kinds reuse published `@plasius/asset-contracts@0.9.0`. The
+typed severity-summary API retains its behavior. Use
 `normalizeReviewReport(unknown)` at untrusted boundaries; the older
 `summarizeReviewFindings` helper assumes already validated typed input.
 
@@ -132,8 +147,8 @@ if (review.confirmationReady) {
 }
 ```
 
-These additive helpers reuse published `@plasius/asset-contracts@0.4.6` evidence
-validators and `@plasius/ai-governance@0.1.10` assurance policy. The returned
+These additive helpers reuse published `@plasius/asset-contracts@0.9.0` evidence
+validators and `@plasius/ai-governance@0.1.14` assurance policy. The returned
 `assurance` snapshot retains raw score/band, effective band, evidence mode,
 exact-match status, declared/applied ceilings, policy version and stable ceiling
 reasons. Ordinary scores below 0.50 are none, 0.50 to below 0.75 are low, and
@@ -157,7 +172,7 @@ bytes/render integrity, and compare-and-set durable state atomically. These pure
 helpers perform no network/file I/O, cryptographic verification, rendering,
 persistence, token issuance or promotion. Supplied prior evidence is not a
 substitute for querying the authoritative store. Neither helper returns a
-`promotionReady` grant. Existing capture/normalization APIs are unchanged.
+`promotionReady` grant. Report normalization remains unchanged.
 
 Raw inputs must be plain data records and dense ordinary arrays without
 accessors, symbol/hidden properties or prototype keys. Traversal is bounded to

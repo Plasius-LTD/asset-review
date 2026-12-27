@@ -1,4 +1,4 @@
-import { ASSET_SCREENSHOT_KINDS } from "@plasius/asset-contracts";
+import { ASSET_SCREENSHOT_KINDS, createStandardScreenshotPlan } from "@plasius/asset-contracts";
 
 export { summarizeReviewFindings } from "./review-findings.js";
 export type { ReviewFindingLike, ReviewFindingSummary } from "./review-findings.js";
@@ -19,12 +19,14 @@ export interface ReviewCaptureRequest {
   readonly debugView?: string;
 }
 
+/** Build frozen review requests from the canonical plan of whole pixel dimensions. */
 export function createStandardReviewCaptureRequests(
-  width = 1600,
-  height = 1000
+  width?: number,
+  height?: number
 ): readonly ReviewCaptureRequest[] {
+  const plan = createStandardScreenshotPlan(width, height);
   return Object.freeze(
-    REVIEW_CAPTURE_KINDS.map((kind) =>
+    plan.map(({ kind, width, height }) =>
       Object.freeze({
         kind,
         cameraPreset: kind,
