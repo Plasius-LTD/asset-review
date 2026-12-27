@@ -98,6 +98,6 @@
   },
   "dependencies": {
     "@plasius/ai-governance": "0.1.14",
-    "@plasius/asset-contracts": "0.8.6"
+    "@plasius/asset-contracts": "0.9.0"
   }
 }
