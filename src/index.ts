@@ -21,8 +21,8 @@ export interface ReviewCaptureRequest {
 
 /** Build frozen review requests from the canonical plan of whole pixel dimensions. */
 export function createStandardReviewCaptureRequests(
-  width?: number,
-  height?: number
+  width: number | undefined = undefined,
+  height: number | undefined = undefined
 ): readonly ReviewCaptureRequest[] {
   const plan = createStandardScreenshotPlan(width, height);
   return Object.freeze(

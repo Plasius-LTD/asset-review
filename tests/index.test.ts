@@ -29,6 +29,7 @@ describe("asset review", () => {
   });
 
   it("defaults the two dimensions independently", () => {
+    expect(createStandardReviewCaptureRequests.length).toBe(0);
     const create = createStandardReviewCaptureRequests;
     expect(create()).toStrictEqual(create(1600, 1000));
     expect(create(undefined, 720)).toStrictEqual(create(1600, 720));
