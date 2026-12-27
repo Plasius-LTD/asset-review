@@ -6,6 +6,20 @@
   - (placeholder)
 
 - **Changed**
+  - (placeholder)
+
+- **Fixed**
+  - (placeholder)
+
+- **Security**
+  - (placeholder)
+
+## [0.4.0] - 2026-12-27
+
+- **Added**
+  - (placeholder)
+
+- **Changed**
   - Breaking input change for the next pre-1.0 minor release (#48).
     Standard review captures now use `@plasius/asset-contracts@0.9.0` and
     throw `RangeError` for invalid dimensions. Supply positive safe integers
@@ -261,3 +275,4 @@
 [0.3.2]: https://github.com/Plasius-LTD/asset-review/releases/tag/v0.3.2
 [0.3.3]: https://github.com/Plasius-LTD/asset-review/releases/tag/v0.3.3
 [0.3.4]: https://github.com/Plasius-LTD/asset-review/releases/tag/v0.3.4
+[0.4.0]: https://github.com/Plasius-LTD/asset-review/releases/tag/v0.4.0
